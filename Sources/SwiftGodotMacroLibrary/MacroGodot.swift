@@ -73,9 +73,9 @@ class GodotMacroProcessor {
             return
         }
         
-        if funcDecl.hasClassOrStaticModifier {
-            throw GodotMacroError.unsupportedStaticMember
-        }
+        // if funcDecl.hasClassOrStaticModifier {
+        //     throw GodotMacroError.unsupportedStaticMember
+        // }
         
         let funcName = funcDecl.name.text
         
@@ -141,9 +141,9 @@ class GodotMacroProcessor {
     func processExportVariable (_ varDecl: VariableDeclSyntax, prefix: String?) throws {
         assert(varDecl.hasExportAttribute)
         
-        if varDecl.hasClassOrStaticModifier {
-            throw GodotMacroError.unsupportedStaticMember
-        }
+        // if varDecl.hasClassOrStaticModifier {
+        //     throw GodotMacroError.unsupportedStaticMember
+        // }
         
         guard let exportAttribute = varDecl.attributes.attribute(named: "Export") else {
             fatalError("`processExportVariable` called for variable without `Export` attribute")
@@ -223,9 +223,9 @@ class GodotMacroProcessor {
     }
         
     func processSignalVariable(_ varDecl: VariableDeclSyntax, prefix: String?) throws {
-        if varDecl.hasClassOrStaticModifier {
-            throw GodotMacroError.unsupportedStaticMember
-        }
+        // if varDecl.hasClassOrStaticModifier {
+        //     throw GodotMacroError.unsupportedStaticMember
+        // }
 
         for binding in varDecl.bindings {
             guard let ips = binding.pattern.as(IdentifierPatternSyntax.self) else {
